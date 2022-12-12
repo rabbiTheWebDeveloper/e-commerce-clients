@@ -1,5 +1,6 @@
 import { Box, Button, Container, Grid, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { product } from "../../fakeData/fakeData";
 import { useStyles } from "../../styles/Styles";
 import ShowProduct from "./ShowProduct";
 
@@ -8,15 +9,15 @@ const ShowProducts = () => {
   const [selectProduct, setSelectProduct] = useState("man");
   const [products, setProducts] = useState([]);
   useEffect(() => {
-    fetch("https://blooming-plains-44019.herokuapp.com/products")
+    fetch("https://safrian.onrender.com/products")
       .then((res) => res.json())
       .then((data) => setProducts(data));
   }, []);
    console.log(products);
   // const filerProducts = product.filter()
-  const filteringProduct = products.filter(
-    (pro) => pro.category === selectProduct
-  );
+  // const filteringProduct = products.filter(
+  //   (pro) => pro.category === selectProduct
+  // );
 
   return (
     <Box sx={{ py: "20px" }}>
@@ -58,9 +59,18 @@ const ShowProducts = () => {
       </Container>
       <Container sx={{ py: "10px" }}>
         <Grid container spacing={3}>
-          {filteringProduct?.slice(0, 8).map((pro) => (
+          {/* {filteringProduct?.slice(0, 8).map((pro) => (
             <ShowProduct key={pro._id} product={pro} />
-          ))}
+          ))} */}
+          {
+            products.map((pro) => {
+
+             return(
+              <ShowProduct key={pro._id} product={pro} />
+             )
+
+            })
+          }
         </Grid>
       </Container>
     </Box>
